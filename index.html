@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c2b">
+    <meta name="description" content="MMT AgriFest livestock record keeping prototype for farmers in Lesotho.">
+    <title>MMT AgriFest | Livestock records</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="MMT AgriFest home" data-page="overview">
+          <span class="brand-mark">M</span>
+          <span class="brand-copy"><strong>MMT AgriFest</strong><small>FARM RECORDS</small></span>
+        </a>
+        <div class="farm-switcher">
+          <span class="farm-avatar">MM</span>
+          <span class="farm-copy"><strong>Makhetha Farm</strong><small>Mokhotlong, Lesotho</small></span>
+          <span class="switch-chevron" aria-hidden="true">⌄</span>
+        </div>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-page="animals"><span class="nav-icon">♧</span>My animals<span class="nav-count" id="animal-nav-count">05</span></button>
+          <button class="nav-item" data-page="health"><span class="nav-icon">＋</span>Health &amp; care<span class="nav-dot"></span></button>
+          <button class="nav-item" data-page="breeding"><span class="nav-icon">⌁</span>Breeding</button>
+          <button class="nav-item" data-page="production"><span class="nav-icon">⌂</span>Production</button>
+          <button class="nav-item" data-page="feeding"><span class="nav-icon">◒</span>Feeding plan</button>
+          <button class="nav-item" data-page="booklet"><span class="nav-icon">▤</span>Auction booklet</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-help">
+            <span class="help-spark">✳</span>
+            <strong>Growing a healthier herd</strong>
+            <p>Small, consistent records make a big difference.</p>
+            <button data-page="feeding">Explore farm tips <span>→</span></button>
+          </div>
+          <button class="user-profile" type="button" aria-label="Signed in as Mamoabi Makhetha">
+            <span class="user-avatar">MM</span>
+            <span class="user-copy"><strong>Mamoabi Makhetha</strong><small>Farm owner</small></span>
+            <span class="user-menu">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>My farm</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="offline-label"><span></span> Saved on this device</span>
+            <button class="icon-button notification-button" type="button" aria-label="View reminders" data-page="health">♧<i></i></button>
+            <span class="topbar-avatar">MM</span>
+          </div>
+        </header>
+        <div class="page-content" id="page-content"></div>
+        <footer class="footer-note">MMT AgriFest Auctioneers <span>·</span> Livestock records prototype <span>·</span> Your records stay in this browser</footer>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <div><p class="eyebrow" id="modal-eyebrow">FARM RECORD</p><h2 id="modal-title">Add a record</h2></div>
+          <button class="modal-close" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <form id="record-form"></form>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
